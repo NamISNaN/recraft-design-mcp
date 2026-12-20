@@ -4,16 +4,31 @@ Find UI references, bring a design kit into your editor, and turn screenshot rev
 
 [Connect your editor](https://recraft.design/en/#/workbench/mcp) · [Setup guide](https://recraft.design/en/mcp/) · [Interactive examples](https://recraft.design/en/examples/) · [中文指南](https://recraft.design/mcp/)
 
-This is the public documentation for the Recraft Design Model Context Protocol (MCP) server. The server is distributed through the Recraft workspace. Cloning this repository does not install it.
+This repository contains the public installer for Recraft Design Model Context Protocol (MCP). It verifies the official device client before running it. Tools, design data and membership checks stay on the Recraft servers.
 
 ## Installation
 
 1. Run `node --version` to check for Node.js 20 or newer. MCP access requires **Recraft Pro**.
-2. Sign in to [MCP setup](https://recraft.design/en/#/workbench/mcp) and choose Codex, Claude Code or Cursor.
-3. Review the command generated for your editor. Run it in Terminal on macOS or Linux, or PowerShell on Windows.
+2. Choose your editor: `codex`, `claude-code` or `cursor`.
+3. Run `npx github:NamISNaN/recraft-design-mcp install --client codex` in Terminal or PowerShell, replacing `codex` with your editor. Alternatively, use [MCP setup](https://recraft.design/en/#/workbench/mcp).
 4. Confirm your account and device in the browser. Start a new editor session and try this read-only request:
 
 > Use Recraft to find three mobile booking interfaces. Return the reference IDs and sources. Don't edit my files.
+
+For manual setup add `--manual` to the install command, then use the printed local command or this stdio configuration on the same device:
+
+```json
+{
+  "mcpServers": {
+    "recraft": {
+      "command": "npx",
+      "args": ["-y", "github:NamISNaN/recraft-design-mcp", "serve"]
+    }
+  }
+}
+```
+
+Use `check` instead of `install --client codex` to verify the download without installing. After setup, `status` checks your session and `logout` revokes device access. Prefer the printed local command for offline startup without fetching the launcher from GitHub.
 
 ## Example: redesign a trip search
 

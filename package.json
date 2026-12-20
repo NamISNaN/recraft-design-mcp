@@ -1,0 +1,12 @@
+{
+  "name": "recraft-design-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Recraft Design MCP installer for Codex, Claude Code and Cursor",
+  "homepage": "https://recraft.design/en/mcp/",
+  "repository": "github:NamISNaN/recraft-design-mcp",
+  "engines": { "node": ">=20" },
+  "bin": { "recraft-design-mcp": "cli.mjs" },
+  "files": ["cli.mjs"],
+  "scripts": { "test": "node --test" }
+}
